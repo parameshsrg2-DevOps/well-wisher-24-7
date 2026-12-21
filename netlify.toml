@@ -1,0 +1,34 @@
+[build]
+  command = "npm run build"
+  publish = "client/dist"
+  base = "/"
+  environment = {NODE_VERSION = "20"}
+
+[build.processing]
+  skip_processing = false
+
+[build.processing.css]
+  bundle = true
+  minify = true
+
+[build.processing.js]
+  bundle = true
+  minify = true
+
+[build.processing.html]
+  pretty_urls = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[functions]
+  directory = "server/functions"
+
+[dev]
+  framework = "vite"
+  command = "npm run dev"
+  targetPort = 3000
+  port = 8888
+  publish = ["client/dist", "server/build"]
