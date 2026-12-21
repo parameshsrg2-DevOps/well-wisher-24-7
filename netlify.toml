@@ -1,34 +1,16 @@
 [build]
-  command = "npm run build"
-  publish = "client/dist"
-  base = "/"
-  environment = {NODE_VERSION = "20"}
-
-[build.processing]
-  skip_processing = false
-
-[build.processing.css]
-  bundle = true
-  minify = true
-
-[build.processing.js]
-  bundle = true
-  minify = true
-
-[build.processing.html]
-  pretty_urls = true
+  # The frontend lives in client/, which is where its package.json is.
+  base = "client"
+  command = "npm install && npm run build"
+  publish = "dist"
+  environment = { NODE_VERSION = "20" }
 
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
 
-[functions]
-  directory = "server/functions"
-
 [dev]
   framework = "vite"
   command = "npm run dev"
   targetPort = 3000
-  port = 8888
-  publish = ["client/dist", "server/build"]
